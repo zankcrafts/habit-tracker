@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   DESIGN SYSTEM (CSS VARIABLES)
+   Palet hangat & segar: Teal + Aksen Ungu Lembut
+   ===================================================================== */
+:root {
+  --color-primary: #0d9488;
+  --color-primary-hover: #0f766e;
+  --color-primary-soft: #ccfbf1;
+  --color-accent: #7c3aed;
+  --color-accent-soft: #ede9fe;
+
+  --color-success: #10b981;
+  --color-success-soft: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #f43f5e;
+  --color-danger-soft: #ffe4e6;
+  --color-neutral: #64748b;
+
+  --bg-app: #f6f8fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --shadow-soft: 0 2px 14px -2px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 8px 28px -8px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --color-primary: #14b8a6;
+  --color-primary-hover: #2dd4bf;
+  --color-primary-soft: rgba(20, 184, 166, 0.16);
+  --color-accent: #a78bfa;
+  --color-accent-soft: rgba(139, 92, 246, 0.18);
+
+  --bg-app: #0b1120;
+  --bg-surface: #111a2e;
+  --bg-surface-muted: #17233a;
+  --border-subtle: #24324c;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --shadow-soft: 0 2px 14px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-soft {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Custom scrollbar untuk grid Bulanan */
+.tracker-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.tracker-scroll::-webkit-scrollbar-track {
+  background: var(--bg-surface-muted);
+  border-radius: 9999px;
+}
+.tracker-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark .tracker-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Shadow pemisah kolom sticky */
+.sticky-shadow-right {
+  box-shadow: 4px 0 10px -4px rgba(15, 23, 42, 0.14);
+}
+.dark .sticky-shadow-right {
+  box-shadow: 4px 0 12px -4px rgba(0, 0, 0, 0.55);
+}
+
+/* Safe area iOS */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Animasi mikro-interaksi */
+@keyframes popCheck {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop-check {
+  animation: popCheck 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideUp 220ms ease-out;
+}
+
+/* Confetti CSS ringan saat 100% */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340px) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  animation: confettiFall 1.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Hormati preferensi kurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-check,
+  .animate-fade-slide,
+  .confetti-piece {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Coachmark highlight */
+.coachmark-ring {
+  position: relative;
+  z-index: 60;
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.55), 0 0 0 9999px rgba(15, 23, 42, 0.55);
+}
