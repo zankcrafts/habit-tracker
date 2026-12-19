@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Plus,
+  Minus,
   Trash2,
   ArrowUp,
   ArrowDown,
@@ -48,7 +49,37 @@ export function Pengaturan({
   const [newHabitNote, setNewHabitNote] = useState('');
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleteCatTarget, setDeleteCatTarget] = useState(null);
+  const [tahunDraft, setTahunDraft] = useState(String(settings.tahun));
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    setTahunDraft(String(settings.tahun));
+  }, [settings.tahun]);
+
+  const handleTahunChange = (e) => {
+    const raw = e.target.value.replace(/\D/g, '').slice(0, 4);
+    setTahunDraft(raw);
+    const yr = Number(raw);
+    if (raw.length === 4 && yr >= 2000 && yr <= 2100) {
+      onUpdateSettings({ tahun: yr });
+    }
+  };
+
+  const handleTahunBlur = () => {
+    const yr = Number(tahunDraft);
+    if (tahunDraft.length === 4 && yr >= 2000 && yr <= 2100) {
+      onUpdateSettings({ tahun: yr });
+      setTahunDraft(String(yr));
+    } else {
+      setTahunDraft(String(settings.tahun));
+    }
+  };
+
+  const stepTahun = (delta) => {
+    const next = Math.min(2100, Math.max(2000, Number(settings.tahun) + delta));
+    onUpdateSettings({ tahun: next });
+    setTahunDraft(String(next));
+  };
 
   const handleAddHabit = (e) => {
     e.preventDefault();
@@ -216,17 +247,37 @@ export function Pengaturan({
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Tahun Aktif
             </label>
-            <input
-              type="number"
-              min={2000}
-              max={2100}
-              value={settings.tahun}
-              onChange={(e) => {
-                const yr = Number(e.target.value);
-                if (yr >= 2000 && yr <= 2100) onUpdateSettings({ tahun: Math.floor(yr) });
-              }}
-              className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => stepTahun(-1)}
+                disabled={settings.tahun <= 2000}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition shrink-0"
+                aria-label="Kurangi tahun"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <input
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                maxLength={4}
+                value={tahunDraft}
+                onChange={handleTahunChange}
+                onBlur={handleTahunBlur}
+                aria-label="Tahun Aktif"
+                className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 text-center text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+              <button
+                type="button"
+                onClick={() => stepTahun(1)}
+                disabled={settings.tahun >= 2100}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition shrink-0"
+                aria-label="Tambah tahun"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div>
